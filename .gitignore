@@ -39,6 +39,7 @@ pnpm-debug.log*
 coverage/
 .nyc_output/
 test-results/
+/test-*.mjs
 
 # Caches & temporary files
 .cache/

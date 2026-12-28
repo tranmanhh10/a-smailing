@@ -21,4 +21,5 @@ const assetNames = [
 const assets = Object.fromEntries(await Promise.all(assetNames.map(async (name) => [name, (await readFile('assets/' + name)).toString('base64')])));
 const revisions = Object.fromEntries(Object.entries(assets).map(([name, data]) => [name, createHash('sha256').update(data).digest('hex').slice(0, 12)]));
 await writeFile('dist/server/asset-bundle.js', 'export const assets = ' + JSON.stringify(assets) + ';\nexport const revisions = ' + JSON.stringify(revisions) + ';\n');
+await writeFile('dist/server/account-css.js', 'export default ' + JSON.stringify(await readFile('auth/account.css', 'utf8')) + ';\n');
 console.log('Built Sites Worker with self-hosted assets.');
